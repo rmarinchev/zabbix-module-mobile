@@ -85,4 +85,19 @@
 	else {
 		start();
 	}
+
+	// Phones: switch the sidebar to "hidden" (menu button in the header) for this page only.
+	// The profile update is blocked, so the user's saved desktop sidebar mode stays.
+	window.addEventListener('load', () => {
+		const sidebar = document.querySelector('.sidebar');
+		const hide = sidebar?.querySelector('.js-sidebar-mode.button-hide');
+
+		if (!matchMedia('(max-width: 768px)').matches || !hide || sidebar.classList.contains('is-hidden')) {
+			return;
+		}
+
+		sidebar.addEventListener('viewmodechange', (e) => e.stopImmediatePropagation(), {capture: true, once: true});
+		hide.click();
+		window.dispatchEvent(new Event('resize'));
+	});
 })();

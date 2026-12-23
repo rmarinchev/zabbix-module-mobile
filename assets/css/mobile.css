@@ -302,6 +302,24 @@
 		height: auto !important;
 		white-space: normal;
 	}
+
+	/* Time selector: own row under the breadcrumbs, date inputs and quick ranges wrap. */
+	main > .header-navigation + .filter-space {
+		margin-top: 0;
+	}
+
+	main .time-selection-container {
+		flex-wrap: wrap;
+		justify-content: flex-start;
+	}
+
+	main .time-selection-container > * {
+		max-width: 100%;
+	}
+
+	main .time-quick-range {
+		white-space: normal;
+	}
 }
 
 /* Host interfaces (host edit): one card per interface, labels from the header row (set by mobile.js). */
