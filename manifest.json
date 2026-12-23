@@ -1,0 +1,14 @@
+{
+	"manifest_version": 2.0,
+	"id": "mobile",
+	"name": "Mobile layout",
+	"namespace": "MobileLayout",
+	"version": "1.0",
+	"author": "Rosen Marinchev",
+	"url": "https://github.com/rmarinchev/zabbix-module-mobile",
+	"description": "Phone layout (up to 768 px wide) for all pages and popups: one column, tables as cards, stacked forms. Installable as an Android app.",
+	"assets": {
+		"css": ["mobile.css"],
+		"js": ["mobile.js"]
+	}
+}

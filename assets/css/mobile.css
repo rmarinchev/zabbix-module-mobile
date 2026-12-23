@@ -1,0 +1,396 @@
+/* Phone layout, all pages: drop the 1200 px minimum width. Dashboards: one full-width column, widget heights kept. */
+@media (max-width: 768px) {
+	main,
+	.wrapper > footer {
+		min-width: 0 !important;
+		width: auto !important;
+	}
+
+	.dashboard-grid {
+		height: auto !important;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.dashboard-grid > .dashboard-grid-widget {
+		position: relative !important;
+		left: auto !important;
+		top: auto !important;
+		width: 100% !important;
+		min-width: 0 !important;
+	}
+
+	.dashboard-grid-widget-contents {
+		overflow-x: auto !important;
+	}
+
+	/* Host availability / problems by severity: wrap counters instead of scrolling. */
+	.dashboard-grid > .dashboard-grid-widget:has(.totals-list-horizontal) {
+		height: auto !important;
+	}
+
+	.dashboard-grid-widget:has(.totals-list-horizontal) > .dashboard-grid-widget-container {
+		position: relative !important;
+	}
+
+	.totals-list-horizontal {
+		flex-wrap: wrap;
+	}
+
+	.totals-list-horizontal > * {
+		flex: 1 0 25%;
+	}
+}
+
+/* Tables with headers (any page, popups) -> one card per row, "header: value" per cell (labels set by mobile.js). */
+@media (max-width: 768px) {
+	.dashboard-grid > .dashboard-grid-widget:has(table.list-table > thead th) {
+		height: auto !important;
+	}
+
+	.dashboard-grid-widget:has(table.list-table > thead th) > .dashboard-grid-widget-container {
+		position: relative !important;
+	}
+
+	.dashboard-grid-widget-contents:has(table.list-table > thead th) {
+		max-height: 75vh;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data),
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody,
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody > tr {
+		display: block;
+		width: auto !important;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > thead,
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table).no-data > thead {
+		display: none;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody > tr {
+		margin: 8px;
+		padding: 4px 0;
+		border: 1px solid rgba(128, 128, 128, .35);
+		border-radius: 4px;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody > tr > td {
+		display: block;
+		position: relative;
+		width: auto !important;
+		min-height: 1.4em;
+		padding: 3px 8px 3px 38%;
+		border: 0;
+		text-align: left;
+		white-space: normal;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody > tr > td::before {
+		content: attr(data-label);
+		position: absolute;
+		left: 8px;
+		width: calc(38% - 16px);
+		opacity: .65;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody > tr > td[data-label=""] {
+		padding-left: 8px;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody > tr > td[data-label=""]::before {
+		content: none;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody > tr > td:is([data-empty], .timeline-axis, .timeline-td) {
+		display: none;
+	}
+
+	:is(main table.list-table, .overlay-dialogue.modal table, main ul.table-forms table, main .form-grid table):has(> thead th):not(.no-data) > tbody > tr:not(:has(> td:not([data-empty]))) {
+		display: none;
+	}
+}
+
+/* Two-column pages (e.g. event details): stack the columns. */
+@media (max-width: 768px) {
+	main .columns-wrapper > * {
+		flex-basis: 100% !important;
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	main .section-body {
+		overflow-x: auto;
+	}
+}
+
+/* Popups (e.g. Update problem), page forms and filters: full width, form labels above fields. */
+@media (max-width: 768px) {
+	.overlay-dialogue.modal {
+		left: 0 !important;
+		right: 0 !important;
+		width: auto !important;
+		min-width: 0 !important;
+		max-width: 100vw !important;
+	}
+
+	.filter-forms {
+		flex-direction: column;
+		box-sizing: border-box;
+		width: auto !important;
+		max-width: 100%;
+	}
+
+	.filter-forms .cell {
+		box-sizing: border-box;
+		width: 100% !important;
+		min-width: 0;
+		padding-right: 0 !important;
+	}
+
+	.filter-forms .row {
+		flex-direction: column;
+		box-sizing: border-box;
+		width: 100% !important;
+		max-width: 100% !important;
+		min-width: 0;
+	}
+
+	:is(.overlay-dialogue.modal, main) .form-grid {
+		grid-template-columns: minmax(0, 1fr) !important;
+		width: auto !important;
+	}
+
+	:is(.overlay-dialogue.modal, main) .form-grid > * {
+		grid-column: 1 / -1 !important;
+		min-width: 0;
+	}
+
+	:is(.overlay-dialogue.modal, main) .form-grid > .form-field {
+		white-space: normal;
+	}
+
+	:is(.overlay-dialogue.modal, main) .form-grid > label {
+		justify-content: flex-start;
+		text-align: left;
+	}
+
+	:is(.overlay-dialogue.modal, main) .form-grid :is(input[type="text"], textarea, select, z-select, z-textarea-flexible, .multiselect-control, .multiselect, .multilineinput-control) {
+		max-width: 100% !important;
+		box-sizing: border-box;
+	}
+
+	.filter-forms table {
+		width: 100%;
+	}
+
+	.filter-forms table :is(input[type="text"], select, z-select) {
+		width: 100% !important;
+		min-width: 0 !important;
+	}
+
+	:is(.overlay-dialogue.modal, main) ul.table-forms {
+		display: block !important;
+		width: auto !important;
+	}
+
+	:is(.overlay-dialogue.modal, main) ul.table-forms > li {
+		display: block;
+	}
+
+	:is(.overlay-dialogue.modal, main) ul.table-forms > li > :is(.table-forms-td-left, .table-forms-td-right) {
+		display: block;
+		width: auto !important;
+		padding-left: 0;
+		text-align: left;
+		white-space: normal;
+	}
+
+	:is(.overlay-dialogue.modal, main) .table-forms-separator {
+		display: block;
+		min-width: 0 !important;
+		width: auto !important;
+	}
+
+	:is(.overlay-dialogue.modal, main) ul.table-forms :is(textarea, input[type="text"], .multiselect-control, z-select, z-textarea-flexible, .multilineinput-control) {
+		max-width: 100% !important;
+		box-sizing: border-box;
+	}
+
+	:is(.overlay-dialogue.modal, main) :is(.inline-list, .radio-list-control, .hor-list) {
+		display: flex !important;
+		flex-wrap: wrap;
+		max-width: 100%;
+	}
+
+	:is(.overlay-dialogue.modal, main) :is(.radio-list-control, .inline-list > li) {
+		height: auto !important;
+	}
+
+	:is(.overlay-dialogue.modal, main) .checkbox-list {
+		width: auto !important;
+		max-width: 100%;
+		grid-template-columns: minmax(0, 1fr) !important;
+		grid-template-rows: none !important;
+		grid-auto-flow: row !important;
+	}
+}
+
+/* Zabbix 8 list pages (Hosts, Problems, Latest data, ...): datatable rows -> cards, header row hidden (labels set by mobile.js). */
+@media (max-width: 768px) {
+	main .datatable:has(> .datatable-body > .datatable-row) > :is(.datatable-header, .datatable-scrollbar) {
+		display: none !important;
+	}
+
+	main .datatable > .datatable-body:has(> .datatable-row) {
+		display: block !important;
+	}
+
+	main .datatable > .datatable-body > .datatable-row {
+		display: block !important;
+		margin: 8px 0;
+		padding: 4px 0;
+		border: 1px solid rgba(128, 128, 128, .35);
+		border-radius: 4px;
+	}
+
+	main .datatable > .datatable-body > .datatable-row > * {
+		display: block;
+		position: relative !important;
+		left: auto !important;
+		width: auto !important;
+		min-height: 1.4em;
+		padding: 3px 8px 3px 38%;
+		border: 0;
+		text-align: left;
+		white-space: normal;
+	}
+
+	main .datatable > .datatable-body > .datatable-row > *::before {
+		content: attr(data-label);
+		position: absolute;
+		left: 8px;
+		width: calc(38% - 16px);
+		opacity: .65;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	main .datatable > .datatable-body > .datatable-row > [data-label=""] {
+		padding-left: 8px;
+	}
+
+	main .datatable > .datatable-body > .datatable-row > [data-label=""]::before {
+		content: none;
+	}
+
+	main .datatable > .datatable-body > .datatable-row > :is([data-empty], .datatable-row-spacer) {
+		display: none;
+	}
+}
+
+/* Tab bars (popups and pages): wrap instead of running off screen. */
+@media (max-width: 768px) {
+	.ui-tabs-nav {
+		display: flex;
+		flex-wrap: wrap;
+		height: auto !important;
+		white-space: normal;
+	}
+}
+
+/* Host interfaces (host edit): one card per interface, labels from the header row (set by mobile.js). */
+@media (max-width: 768px) {
+	.interfaces {
+		display: block !important;
+		width: auto !important;
+	}
+
+	.interfaces .interface-row-header {
+		display: none !important;
+	}
+
+	.interfaces .interface-container:not(.interface-container-header) > .interface-row {
+		display: flex !important;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 6px 8px;
+		margin: 6px 0;
+		padding: 6px 8px;
+		border: 1px solid rgba(128, 128, 128, .35);
+		border-radius: 4px;
+	}
+
+	.interfaces .interface-row > .interface-cell {
+		width: auto !important;
+		min-width: 0;
+	}
+
+	.interfaces .interface-row > :is(.interface-cell-ip, .interface-cell-dns) {
+		flex: 1 1 100%;
+	}
+
+	.interfaces .interface-row > .interface-cell[data-label]::before {
+		content: attr(data-label);
+		display: block;
+		opacity: .65;
+	}
+
+	.interfaces .interface-row input[type="text"] {
+		width: 100% !important;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+}
+
+/* Item preprocessing steps (item / LLD rule / prototype edit): one wrapped card per step. */
+@media (max-width: 768px) {
+	.preprocessing-list {
+		width: auto !important;
+		min-width: 0 !important;
+	}
+
+	.preprocessing-list > .preprocessing-list-head {
+		display: none !important;
+	}
+
+	.preprocessing-list > .preprocessing-list-item {
+		margin: 6px 0;
+		padding: 6px 4px;
+		border: 1px solid rgba(128, 128, 128, .35);
+		border-radius: 4px;
+	}
+
+	.preprocessing-list .preprocessing-step {
+		flex-wrap: wrap;
+		gap: 6px 8px;
+	}
+
+	.preprocessing-list .preprocessing-step > :is(.step-name, .step-parameters) {
+		flex: 1 1 calc(100% - 24px);
+		width: auto !important;
+		min-width: 0;
+	}
+
+	.preprocessing-list .preprocessing-step > :is(.step-on-fail, .step-action) {
+		width: auto !important;
+	}
+
+	.preprocessing-list .preprocessing-step :is(input[type="text"], z-select, z-textarea-flexible, textarea) {
+		max-width: 100% !important;
+		min-width: 0;
+	}
+
+	.preprocessing-list > .preprocessing-list-foot {
+		flex-wrap: wrap;
+	}
+
+	.preprocessing-list > .preprocessing-list-foot > .step-action {
+		width: auto !important;
+	}
+}
